@@ -1,0 +1,179 @@
+"use client";
+
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useLayoutEffect,
+  ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+
+export type ContextMenuItem = {
+  label?: string;
+  icon?: React.ElementType;
+  onClick?: () => void;
+  shortcut?: string;
+  danger?: boolean;
+  disabled?: boolean;
+  separator?: boolean;
+};
+
+interface ContextMenuContextType {
+  openMenu: (x: number, y: number, items: ContextMenuItem[], onClose?: () => void) => void;
+  closeMenu: () => void;
+}
+
+const ContextMenuContext = createContext<ContextMenuContextType | undefined>(
+  undefined,
+);
+
+export function ContextMenuProvider({ children }: { children: ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [items, setItems] = useState<ContextMenuItem[]>([]);
+  const [menuKey, setMenuKey] = useState(0);
+
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeCallbackRef = useRef<(() => void) | null>(null);
+  const isOpenRef = useRef(false);
+  const [adjustedPos, setAdjustedPos] = useState({ x: 0, y: 0 });
+
+  const closeMenu = useCallback(() => {
+    if (!isOpenRef.current) return;
+    isOpenRef.current = false;
+    setIsOpen(false);
+    const callback = closeCallbackRef.current;
+    closeCallbackRef.current = null;
+    try { callback?.(); } catch { /* closing a native overlay must never break menu state */ }
+  }, []);
+
+  const openMenu = useCallback((x: number, y: number, menuItems: ContextMenuItem[], onClose?: () => void) => {
+    if (isOpenRef.current) closeMenu();
+    isOpenRef.current = true;
+    closeCallbackRef.current = onClose || null;
+    setPosition({ x, y });
+    setAdjustedPos({ x, y });
+    setItems(menuItems);
+    setMenuKey((prev) => prev + 1);
+    setIsOpen(true);
+  }, [closeMenu]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        closeMenu();
+      }
+    };
+
+    const handleScroll = () => closeMenu();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("scroll", handleScroll, true);
+      window.addEventListener("keydown", handleKeyDown);
+      window.addEventListener("resize", closeMenu);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", closeMenu);
+    };
+  }, [isOpen]);
+
+  useLayoutEffect(() => {
+    if (isOpen && menuRef.current) {
+      const rect = menuRef.current.getBoundingClientRect();
+      let newX = position.x;
+      let newY = position.y;
+
+      // جلوگیری از خارج شدن منو از لبه‌های صفحه
+      if (newX + rect.width > window.innerWidth) newX -= rect.width;
+      if (newY + rect.height > window.innerHeight) newY -= rect.height;
+
+      setAdjustedPos({ x: newX, y: newY });
+    }
+  }, [isOpen, position, items]);
+
+  return (
+    <ContextMenuContext.Provider value={{ openMenu, closeMenu }}>
+      {children}
+      {isOpen &&
+        createPortal(
+          <div
+            key={menuKey}
+            ref={menuRef}
+            data-native-overlay="menu"
+            // ✅ حذف تمام کلاس‌های انیمیشن برای نمایش آنی (بدون تاخیر و پرش)
+            className="fixed z-[99999] min-w-[220px] bg-nm-panel border border-nm-edge rounded-xl shadow-nm-float py-1.5"
+            style={{ top: adjustedPos.y, left: adjustedPos.x }}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            {items.map((item, index) => {
+              if (item.separator) {
+                return (
+                  <div key={index} className="h-px bg-nm-line my-1 mx-2" />
+                );
+              }
+
+              return (
+                <button
+                  key={index}
+                  onClick={() => {
+                    if (!item.disabled && item.onClick) {
+                      item.onClick();
+                      closeMenu();
+                    }
+                  }}
+                  disabled={item.disabled}
+                  className={`w-full flex items-center justify-between px-3 py-2 text-sm transition-colors group
+                    ${item.disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
+                    ${
+                      item.danger
+                        ? "text-rose-500 hover:bg-rose-500/10"
+                        : "text-nm-muted hover:bg-nm-line hover:text-nm-text"
+                    }
+                  `}
+                >
+                  <div className="flex items-center gap-3">
+                    {item.icon && (
+                      <item.icon
+                        size={16}
+                        className={
+                          item.danger
+                            ? "text-rose-500"
+                            : "text-nm-dim group-hover:text-nm-text"
+                        }
+                      />
+                    )}
+                    <span className="font-medium">{item.label}</span>
+                  </div>
+                  {item.shortcut && (
+                    <span className="text-[10px] font-mono tracking-wider text-nm-dim uppercase ml-4">
+                      {item.shortcut}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
+    </ContextMenuContext.Provider>
+  );
+}
+
+export function useContextMenu() {
+  const context = useContext(ContextMenuContext);
+  if (!context)
+    throw new Error("useContextMenu must be used within ContextMenuProvider");
+  return context;
+}

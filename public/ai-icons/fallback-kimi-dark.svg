@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Kimi logo</title><desc id="desc">Bundled offline vector fallback for Kimi.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<g fill="#F7F8FC"><path d="M13 18c9-7 24-7 36-1l-3 5c-11-5-22-5-31 1z"/><path d="M9 29c13-7 28-5 45 2l-3 6c-15-6-27-8-39-1z"/><path d="M12 41c11-4 22-2 34 4l-4 6c-10-5-18-7-28-3z"/></g>
+</svg>

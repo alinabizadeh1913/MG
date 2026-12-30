@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">You.com logo</title><desc id="desc">Bundled offline vector fallback for You.com.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<circle cx="32" cy="32" r="24" fill="none" stroke="#2868D7" stroke-width="5"/><path d="M18 22l14 14 14-14M32 36v12" fill="none" stroke="#2868D7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

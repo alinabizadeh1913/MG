@@ -1,0 +1,421 @@
+"use client";
+
+import { sanitizeNoteHtml } from "@/lib/sanitizeHtml";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  X,
+  Bold,
+  Italic,
+  Underline,
+  Strikethrough,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Type,
+  Edit3,
+  Save,
+  Palette,
+  ChevronDown,
+  Trash2,
+  AlertTriangle,
+} from "lucide-react";
+import Typography from "@/typography";
+import ModalPortal from "../ModalPortal";
+import { getNote, saveNote } from "@/db";
+
+interface NoteModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  filePath: string;
+  pageNumber: number;
+  onSave?: () => void;
+}
+
+const FONT_SIZES = [
+  { label: "Small", value: "2" },
+  { label: "Normal", value: "3" },
+  { label: "Large", value: "5" },
+  { label: "Huge", value: "7" },
+];
+
+const COLORS = [
+  "#fbf8f9",
+  "#aaa3b4",
+  "#ef2b3a",
+  "#f43f5e",
+  "#10b981",
+  "#f59e0b",
+  "#ff7a45",
+];
+
+export default function NoteModal({
+  isOpen,
+  onClose,
+  filePath,
+  pageNumber,
+  onSave,
+}: NoteModalProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [hasContent, setHasContent] = useState(false);
+
+  const [isSizeMenuOpen, setIsSizeMenuOpen] = useState(false);
+  const [currentSize, setCurrentSize] = useState("3");
+
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  const editorRef = useRef<HTMLDivElement>(null);
+  const sizeMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen && filePath && pageNumber) {
+      setIsEditing(false);
+      setShowDeleteConfirm(false);
+      loadNote();
+    }
+  }, [isOpen, filePath, pageNumber]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        sizeMenuRef.current &&
+        !sizeMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsSizeMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const loadNote = async () => {
+    const stored = await getNote(filePath, pageNumber);
+    const html = stored ? sanitizeNoteHtml(stored) : "";
+    if (editorRef.current) {
+      editorRef.current.innerHTML = html || "";
+      setHasContent(!!html && html !== "<br>" && html !== "<div><br></div>");
+    }
+  };
+
+  const handleInput = () => {
+    if (editorRef.current) {
+      setHasContent(editorRef.current.innerText.trim().length > 0);
+    }
+  };
+
+  const execCommand = (command: string, value: string | null = null) => {
+    document.execCommand("styleWithCSS", false, "true");
+    document.execCommand(command, false, value || undefined);
+    editorRef.current?.focus();
+  };
+
+  const handleSizeChange = (value: string) => {
+    execCommand("fontSize", value);
+    setCurrentSize(value);
+    setIsSizeMenuOpen(false);
+  };
+
+  const handleSave = async () => {
+    if (!editorRef.current) return;
+    try {
+      const html = sanitizeNoteHtml(editorRef.current.innerHTML);
+      await saveNote(filePath, pageNumber, html);
+      setIsEditing(false);
+      if (onSave) onSave();
+    } catch (err) {
+    }
+  };
+
+  const handleDeleteClick = () => {
+    setShowDeleteConfirm(true);
+  };
+
+  const confirmDelete = async () => {
+    if (editorRef.current) {
+      editorRef.current.innerHTML = "";
+    }
+    setHasContent(false);
+    setIsEditing(false);
+    try {
+      await saveNote(filePath, pageNumber, "");
+      if (onSave) onSave();
+      setShowDeleteConfirm(false);
+      onClose();
+    } catch (err) {
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <ModalPortal>
+    <>
+      <div className="fixed inset-0 z-[2147483000] flex items-center justify-center bg-black/60 transition-all duration-300 p-4 sm:p-8">
+        <div className="bg-nm-panel border border-nm-edge rounded-3xl shadow-nm-float w-full max-w-3xl h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-nm-edge bg-nm-deep/50 shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
+                <Type size={20} className="text-amber-500" />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <Typography
+                  variant="cardTitle"
+                  className="text-nm-text text-lg"
+                >
+                  Page Notes
+                </Typography>
+                <Typography
+                  variant="caption"
+                  className="text-nm-dim text-sm font-medium"
+                >
+                  Page {pageNumber}
+                </Typography>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {hasContent && (
+                <button
+                  onClick={handleDeleteClick}
+                  className="flex items-center gap-2 px-3 py-2 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 border border-rose-500/30 rounded-xl transition-all font-medium text-sm mr-2"
+                  title="Delete Note"
+                >
+                  <Trash2 size={16} />
+                  <span className="hidden sm:inline">Delete</span>
+                </button>
+              )}
+
+              {isEditing ? (
+                <button
+                  onClick={handleSave}
+                  className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white hover:bg-emerald-600 rounded-xl transition-all font-medium text-sm shadow-nm-glow-ok"
+                >
+                  <Save size={16} />
+                  Save Note
+                </button>
+              ) : (
+                <button
+                  onClick={() => {
+                    setIsEditing(true);
+                    setTimeout(() => editorRef.current?.focus(), 100);
+                  }}
+                  className="flex items-center gap-2 px-4 py-2 bg-nm-accent/10 text-nm-accent hover:bg-nm-accent/20 border border-nm-accent/30 rounded-xl transition-all font-medium text-sm"
+                >
+                  <Type size={16} />
+                  {hasContent ? "Edit Note" : "Add Note"}
+                </button>
+              )}
+              <button
+                onClick={onClose}
+                className="p-2 rounded-xl text-nm-dim hover:text-nm-text hover:bg-nm-line transition-all ml-2"
+              >
+                <X size={20} />
+              </button>
+            </div>
+          </div>
+
+          {isEditing && (
+            <div className="flex flex-wrap items-center gap-1 p-2 bg-nm-raise border-b border-nm-edge shrink-0">
+              <button
+                onClick={() => execCommand("bold")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Bold"
+              >
+                <Bold size={16} />
+              </button>
+              <button
+                onClick={() => execCommand("italic")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Italic"
+              >
+                <Italic size={16} />
+              </button>
+              <button
+                onClick={() => execCommand("underline")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Underline"
+              >
+                <Underline size={16} />
+              </button>
+              <button
+                onClick={() => execCommand("strikeThrough")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Strikethrough"
+              >
+                <Strikethrough size={16} />
+              </button>
+
+              <div className="w-px h-6 bg-nm-line mx-1 shrink-0" />
+
+              <button
+                onClick={() => execCommand("justifyLeft")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Align Left"
+              >
+                <AlignLeft size={16} />
+              </button>
+              <button
+                onClick={() => execCommand("justifyCenter")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Align Center"
+              >
+                <AlignCenter size={16} />
+              </button>
+              <button
+                onClick={() => execCommand("justifyRight")}
+                className="p-2 rounded-lg text-nm-muted hover:bg-nm-line hover:text-nm-text transition-all"
+                title="Align Right"
+              >
+                <AlignRight size={16} />
+              </button>
+
+              <div className="w-px h-6 bg-nm-line mx-1 shrink-0" />
+
+              <div className="flex items-center gap-1">
+                {COLORS.map((c) => (
+                  <button
+                    key={c}
+                    onClick={() => execCommand("foreColor", c)}
+                    className="w-5 h-5 rounded-full border border-nm-edge hover:scale-110 transition-all shrink-0"
+                    style={{ backgroundColor: c }}
+                    title="Text Color"
+                  />
+                ))}
+                <div className="relative w-5 h-5 ml-1 flex items-center justify-center shrink-0">
+                  <input
+                    type="color"
+                    onChange={(e) => execCommand("foreColor", e.target.value)}
+                    className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20"
+                    title="Custom Color"
+                  />
+                  <div className="w-full h-full rounded-full bg-gradient-to-tr from-rose-500 via-emerald-500 to-blue-500 p-[2px]">
+                    <div className="w-full h-full bg-nm-raise rounded-full flex items-center justify-center">
+                      <Palette size={10} className="text-white" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="w-px h-6 bg-nm-line mx-1 shrink-0" />
+
+              <div className="relative shrink-0" ref={sizeMenuRef}>
+                <button
+                  onClick={() => setIsSizeMenuOpen(!isSizeMenuOpen)}
+                  className="flex items-center justify-between w-[120px] bg-nm-panel text-nm-muted text-sm rounded-lg px-3 py-1.5 border border-nm-edge hover:bg-nm-line hover:text-nm-text transition-colors"
+                >
+                  <span className="flex-1 text-center truncate">
+                    {FONT_SIZES.find((s) => s.value === currentSize)?.label ||
+                      "Normal"}
+                  </span>
+                  <ChevronDown
+                    size={14}
+                    className={`ml-2 shrink-0 transition-transform duration-200 ${
+                      isSizeMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {isSizeMenuOpen && (
+                  <div className="absolute top-full left-0 mt-2 w-[120px] bg-nm-panel border border-nm-edge rounded-xl shadow-2xl flex flex-col z-[999] py-1 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+                    {FONT_SIZES.map((s) => (
+                      <button
+                        key={s.value}
+                        onClick={() => handleSizeChange(s.value)}
+                        className={`px-4 py-2 text-sm text-left transition-colors ${
+                          currentSize === s.value
+                            ? "bg-nm-accent/20 text-nm-accent font-medium"
+                            : "text-nm-muted hover:text-nm-text hover:bg-nm-raise"
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="flex-1 overflow-y-auto p-6 relative bg-nm-deep">
+            <div
+              ref={editorRef}
+              contentEditable={isEditing}
+              onInput={handleInput}
+              onBlur={handleInput}
+              data-placeholder="Write your notes here..."
+              dir="auto"
+              className={`note-editor-content w-full h-full min-h-full outline-none text-nm-text text-[15px] leading-[2] break-words whitespace-pre-wrap ${
+                !isEditing && !hasContent ? "cursor-default" : ""
+              } ${isEditing ? "ring-2 ring-nm-accent/30 rounded-xl p-4 bg-nm-panel transition-all" : ""}`}
+              style={{ textAlign: "start" }}
+            />
+            {!isEditing && !hasContent && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none opacity-50">
+                <Type size={40} className="text-nm-faint mb-3" />
+                <Typography variant="body" className="text-nm-dim">
+                  No notes on this page yet. Click "Add Note" to start.
+                </Typography>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {showDeleteConfirm && (
+        <div className="fixed inset-0 z-[2147483001] flex items-center justify-center bg-black/60 transition-all duration-300">
+          <div className="bg-nm-panel border border-rose-500/30 p-8 rounded-3xl shadow-nm-float w-full max-w-md flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 bg-rose-500/10 rounded-full flex items-center justify-center mb-6 shadow-inner">
+              <AlertTriangle size={32} className="text-rose-500" />
+            </div>
+            <Typography
+              variant="pageTitle"
+              as="h2"
+              className="text-nm-text mb-2 font-semibold tracking-tight"
+            >
+              Delete Note?
+            </Typography>
+            <Typography
+              variant="body"
+              as="p"
+              className="text-nm-muted mb-8 leading-relaxed"
+            >
+              This will permanently remove this note from the page. This action
+              cannot be undone.
+            </Typography>
+            <div className="flex gap-3 w-full mt-2">
+              <button
+                onClick={() => setShowDeleteConfirm(false)}
+                className="flex-1 px-4 py-3.5 rounded-xl bg-nm-raise text-nm-muted hover:text-nm-text hover:bg-nm-line border border-nm-edge transition-all font-medium active:scale-[0.98]"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmDelete}
+                className="flex-1 px-4 py-3.5 rounded-xl bg-rose-500 text-white hover:bg-rose-600 transition-all font-medium shadow-nm-glow active:scale-[0.98]"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <style jsx global>{`
+        [contenteditable]:empty:before {
+          content: attr(data-placeholder);
+          color: #6f6878;
+          pointer-events: none;
+          display: block;
+        }
+
+        .note-editor-content strike,
+        .note-editor-content s,
+        .note-editor-content [style*="line-through"],
+        .note-editor-content span[style*="line-through"] {
+          text-decoration: line-through !important;
+          text-decoration-thickness: max(1.5px, 0.08em);
+          text-decoration-skip-ink: none;
+        }
+      `}</style>
+    </>
+    </ModalPortal>
+  );
+}

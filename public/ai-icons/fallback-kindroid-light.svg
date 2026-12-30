@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Kindroid logo</title><desc id="desc">Bundled offline vector fallback for Kindroid.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M14 12v40M14 32 49 12M14 32l35 20" fill="none" stroke="#7A61D6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="17" r="4" fill="#7A61D6"/>
+</svg>

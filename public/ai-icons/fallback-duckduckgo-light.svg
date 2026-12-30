@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">DuckDuckGo logo</title><desc id="desc">Bundled offline vector fallback for DuckDuckGo.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M15 39c2-10 10-16 20-16 6 0 10 3 13 8l9 1c4 1 4 6 0 8l-9 3c-4 9-13 13-23 10-8-2-12-7-10-14Z" fill="#DE5833"/><path d="M40 30c-1-10 5-14 11-14 5 0 7 4 5 8-2 4-7 5-16 6Z" fill="#DE5833"/><circle cx="44" cy="31" r="2" fill="#fff"/><path d="M52 38l9 2-9 4" fill="#F6A900"/>
+</svg>

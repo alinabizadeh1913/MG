@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Qwen logo</title><desc id="desc">Bundled offline vector fallback for Qwen.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<path d="M13 17h30a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30L19 53v-8h-6a8 8 0 0 1-8-8V25a8 8 0 0 1 8-8Z" fill="none" stroke="#F26A38" stroke-width="4" stroke-linejoin="round"/><path d="M20 38l8-13 8 13 8-13" fill="none" stroke="#F26A38" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Venice AI logo</title><desc id="desc">Bundled offline vector fallback for Venice AI.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M9 15 25 49h8l22-34" fill="none" stroke="#D64B55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 53q8-5 16 0t18 0" fill="none" stroke="#D64B55" stroke-width="3" stroke-linecap="round"/>
+</svg>

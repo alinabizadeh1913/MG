@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Dola logo</title><desc id="desc">Bundled offline vector fallback for Dola.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M20 11h13a21 21 0 1 1 0 42H20z" fill="none" stroke="#7955E9" stroke-width="6" stroke-linejoin="round"/><path d="M20 11v42" stroke="#7955E9" stroke-width="6"/>
+</svg>

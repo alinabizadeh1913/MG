@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Abacus.AI logo</title><desc id="desc">Bundled offline vector fallback for Abacus.AI.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<g stroke="#286CD2" stroke-width="3.3" stroke-linecap="round"><path d="M16 12v40M32 12v40M48 12v40"/><path d="M10 22h44M10 42h44"/></g><g fill="#286CD2"><circle cx="16" cy="22" r="5"/><circle cx="32" cy="42" r="5"/><circle cx="48" cy="22" r="5"/></g>
+</svg>

@@ -1,0 +1,55 @@
+appId: com.margyn.app
+productName: MARGYN
+copyright: Copyright © 2026 Ali Nabizadeh
+
+directories:
+  buildResources: build
+  output: release/${version}
+
+electronDist: node_modules/electron/dist
+
+compression: normal
+asar: true
+
+files:
+  - "electron/**/*"
+  - "out/**/*"
+  - "package.json"
+
+# ===== File Associations =====
+fileAssociations:
+  - ext: margyn
+    name: MARGYN Project
+    description: MARGYN Study Command Center Project
+    icon: build/icon.ico
+    role: Editor
+  # PDF: document-shaped icon with a small MARGYN badge in the corner.
+  # Do NOT use the full app icon here — that covers the whole file glyph in Explorer
+  # and hides any page thumbnail Windows can show. True page previews still come from
+  # the OS PDF thumbnail provider when available; this icon is the fallback glyph.
+  - ext: pdf
+    name: PDF Document
+    description: PDF Document
+    icon: build/pdf.ico
+    role: Viewer
+# ==================================
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  signExecutable: false
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MARGYN
+  runAfterFinish: true
+  # Accounts, sign-ins and documents stay on the computer after an uninstall.
+  deleteAppDataOnUninstall: false
+  artifactName: "${productName}-Setup-${version}-${arch}.${ext}"

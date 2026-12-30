@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Monica logo</title><desc id="desc">Bundled offline vector fallback for Monica.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<path d="M9 49V15h8l15 20 15-20h8v34h-8V28L32 45 17 28v21Z" fill="#7757D8"/>
+</svg>

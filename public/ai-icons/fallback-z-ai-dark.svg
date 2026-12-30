@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Z.ai logo</title><desc id="desc">Bundled offline vector fallback for Z.ai.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<path d="M15 17h35L14 47h36" fill="none" stroke="#396BDF" stroke-width="7" stroke-linecap="square" stroke-linejoin="bevel"/>
+</svg>

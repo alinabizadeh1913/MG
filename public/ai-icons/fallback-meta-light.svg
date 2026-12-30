@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Meta logo</title><desc id="desc">Bundled offline vector fallback for Meta.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M8 32c7-17 17-17 24 0s17 17 24 0c-7-17-17-17-24 0S15 49 8 32Z" fill="none" stroke="#0866FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

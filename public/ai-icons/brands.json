@@ -1,0 +1,284 @@
+{
+  "title": "MARGYN bundled AI brand icon fallbacks",
+  "version": 1,
+  "note": "Local vector fallbacks are used only when the matching Lobe Icons static SVG is not available. Upstream brand icons are preferred when installed.",
+  "license": "Lobe Icons is MIT licensed; custom fallback vector artwork is supplied with this project. Brand names and marks remain trademarks of their respective owners.",
+  "brands": {
+    "openai": {
+      "name": "OpenAI",
+      "accent": "#10A37F",
+      "light": "fallback-openai-light.svg",
+      "dark": "fallback-openai-dark.svg"
+    },
+    "xai": {
+      "name": "xAI",
+      "accent": "#151515",
+      "light": "fallback-xai-light.svg",
+      "dark": "fallback-xai-dark.svg"
+    },
+    "grok": {
+      "name": "Grok",
+      "accent": "#151515",
+      "light": "fallback-grok-light.svg",
+      "dark": "fallback-grok-dark.svg"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "accent": "#D97757",
+      "light": "fallback-anthropic-light.svg",
+      "dark": "fallback-anthropic-dark.svg"
+    },
+    "claude": {
+      "name": "Claude",
+      "accent": "#D97757",
+      "light": "fallback-claude-light.svg",
+      "dark": "fallback-claude-dark.svg"
+    },
+    "google": {
+      "name": "Google",
+      "accent": "#4285F4",
+      "light": "fallback-google-light.svg",
+      "dark": "fallback-google-dark.svg"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "accent": "#4285F4",
+      "light": "fallback-gemini-light.svg",
+      "dark": "fallback-gemini-dark.svg"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "accent": "#4D6BFE",
+      "light": "fallback-deepseek-light.svg",
+      "dark": "fallback-deepseek-dark.svg"
+    },
+    "alibaba": {
+      "name": "Alibaba",
+      "accent": "#F26A38",
+      "light": "fallback-alibaba-light.svg",
+      "dark": "fallback-alibaba-dark.svg"
+    },
+    "qwen": {
+      "name": "Qwen",
+      "accent": "#F26A38",
+      "light": "fallback-qwen-light.svg",
+      "dark": "fallback-qwen-dark.svg"
+    },
+    "microsoft": {
+      "name": "Microsoft",
+      "accent": "#737373",
+      "light": "fallback-microsoft-light.svg",
+      "dark": "fallback-microsoft-dark.svg"
+    },
+    "copilot": {
+      "name": "Microsoft Copilot",
+      "accent": "#0B86D9",
+      "light": "fallback-copilot-light.svg",
+      "dark": "fallback-copilot-dark.svg"
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "accent": "#20B8C5",
+      "light": "fallback-perplexity-light.svg",
+      "dark": "fallback-perplexity-dark.svg"
+    },
+    "mistral": {
+      "name": "Mistral",
+      "accent": "#F07845",
+      "light": "fallback-mistral-light.svg",
+      "dark": "fallback-mistral-dark.svg"
+    },
+    "poe": {
+      "name": "Poe",
+      "accent": "#7455D9",
+      "light": "fallback-poe-light.svg",
+      "dark": "fallback-poe-dark.svg"
+    },
+    "meta": {
+      "name": "Meta",
+      "accent": "#0866FF",
+      "light": "fallback-meta-light.svg",
+      "dark": "fallback-meta-dark.svg"
+    },
+    "moonshot": {
+      "name": "Moonshot",
+      "accent": "#151515",
+      "light": "fallback-moonshot-light.svg",
+      "dark": "fallback-moonshot-dark.svg"
+    },
+    "kimi": {
+      "name": "Kimi",
+      "accent": "#151515",
+      "light": "fallback-kimi-light.svg",
+      "dark": "fallback-kimi-dark.svg"
+    },
+    "you": {
+      "name": "You.com",
+      "accent": "#2868D7",
+      "light": "fallback-you-light.svg",
+      "dark": "fallback-you-dark.svg"
+    },
+    "huggingface": {
+      "name": "Hugging Face",
+      "accent": "#F6A900",
+      "light": "fallback-huggingface-light.svg",
+      "dark": "fallback-huggingface-dark.svg"
+    },
+    "pi": {
+      "name": "Pi",
+      "accent": "#635BBA",
+      "light": "fallback-pi-light.svg",
+      "dark": "fallback-pi-dark.svg"
+    },
+    "dola": {
+      "name": "Dola",
+      "accent": "#7955E9",
+      "light": "fallback-dola-light.svg",
+      "dark": "fallback-dola-dark.svg"
+    },
+    "z-ai": {
+      "name": "Z.ai",
+      "accent": "#396BDF",
+      "light": "fallback-z-ai-light.svg",
+      "dark": "fallback-z-ai-dark.svg"
+    },
+    "zai": {
+      "name": "Z.ai",
+      "accent": "#396BDF",
+      "light": "fallback-zai-light.svg",
+      "dark": "fallback-zai-dark.svg"
+    },
+    "minimax": {
+      "name": "MiniMax",
+      "accent": "#E74B42",
+      "light": "fallback-minimax-light.svg",
+      "dark": "fallback-minimax-dark.svg"
+    },
+    "longcat": {
+      "name": "LongCat",
+      "accent": "#237C76",
+      "light": "fallback-longcat-light.svg",
+      "dark": "fallback-longcat-dark.svg"
+    },
+    "duckduckgo": {
+      "name": "DuckDuckGo",
+      "accent": "#DE5833",
+      "light": "fallback-duckduckgo-light.svg",
+      "dark": "fallback-duckduckgo-dark.svg"
+    },
+    "kagi": {
+      "name": "Kagi",
+      "accent": "#5843B5",
+      "light": "fallback-kagi-light.svg",
+      "dark": "fallback-kagi-dark.svg"
+    },
+    "deepai": {
+      "name": "DeepAI",
+      "accent": "#1677D2",
+      "light": "fallback-deepai-light.svg",
+      "dark": "fallback-deepai-dark.svg"
+    },
+    "lmarena": {
+      "name": "LMArena",
+      "accent": "#286BC7",
+      "light": "fallback-lmarena-light.svg",
+      "dark": "fallback-lmarena-dark.svg"
+    },
+    "openrouter": {
+      "name": "OpenRouter",
+      "accent": "#6963D8",
+      "light": "fallback-openrouter-light.svg",
+      "dark": "fallback-openrouter-dark.svg"
+    },
+    "venice": {
+      "name": "Venice AI",
+      "accent": "#D64B55",
+      "light": "fallback-venice-light.svg",
+      "dark": "fallback-venice-dark.svg"
+    },
+    "hix": {
+      "name": "HIX AI",
+      "accent": "#6659D8",
+      "light": "fallback-hix-light.svg",
+      "dark": "fallback-hix-dark.svg"
+    },
+    "monica": {
+      "name": "Monica",
+      "accent": "#7757D8",
+      "light": "fallback-monica-light.svg",
+      "dark": "fallback-monica-dark.svg"
+    },
+    "sider": {
+      "name": "Sider",
+      "accent": "#6556D8",
+      "light": "fallback-sider-light.svg",
+      "dark": "fallback-sider-dark.svg"
+    },
+    "genspark": {
+      "name": "Genspark",
+      "accent": "#6158D8",
+      "light": "fallback-genspark-light.svg",
+      "dark": "fallback-genspark-dark.svg"
+    },
+    "characterai": {
+      "name": "Character.AI",
+      "accent": "#20202A",
+      "light": "fallback-characterai-light.svg",
+      "dark": "fallback-characterai-dark.svg"
+    },
+    "replika": {
+      "name": "Replika",
+      "accent": "#2DA69B",
+      "light": "fallback-replika-light.svg",
+      "dark": "fallback-replika-dark.svg"
+    },
+    "nomi": {
+      "name": "Nomi",
+      "accent": "#E477A4",
+      "light": "fallback-nomi-light.svg",
+      "dark": "fallback-nomi-dark.svg"
+    },
+    "kindroid": {
+      "name": "Kindroid",
+      "accent": "#7A61D6",
+      "light": "fallback-kindroid-light.svg",
+      "dark": "fallback-kindroid-dark.svg"
+    },
+    "polybuzz": {
+      "name": "PolyBuzz",
+      "accent": "#E95F91",
+      "light": "fallback-polybuzz-light.svg",
+      "dark": "fallback-polybuzz-dark.svg"
+    },
+    "chathub": {
+      "name": "ChatHub",
+      "accent": "#4385D9",
+      "light": "fallback-chathub-light.svg",
+      "dark": "fallback-chathub-dark.svg"
+    },
+    "merlin": {
+      "name": "Merlin",
+      "accent": "#7559D9",
+      "light": "fallback-merlin-light.svg",
+      "dark": "fallback-merlin-dark.svg"
+    },
+    "abacus": {
+      "name": "Abacus.AI",
+      "accent": "#286CD2",
+      "light": "fallback-abacus-light.svg",
+      "dark": "fallback-abacus-dark.svg"
+    },
+    "aidungeon": {
+      "name": "AI Dungeon",
+      "accent": "#7959D7",
+      "light": "fallback-aidungeon-light.svg",
+      "dark": "fallback-aidungeon-dark.svg"
+    },
+    "metaai": {
+      "name": "Meta AI",
+      "accent": "#0866FF",
+      "light": "fallback-metaai-light.svg",
+      "dark": "fallback-metaai-dark.svg"
+    }
+  }
+}

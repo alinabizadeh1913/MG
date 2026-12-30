@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Claude logo</title><desc id="desc">Bundled offline vector fallback for Claude.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<polygon points="32.00,9.00 35.88,17.51 43.50,12.08 42.61,21.39 51.92,20.50 46.49,28.12 55.00,32.00 46.49,35.88 51.92,43.50 42.61,42.61 43.50,51.92 35.88,46.49 32.00,55.00 28.12,46.49 20.50,51.92 21.39,42.61 12.08,43.50 17.51,35.88 9.00,32.00 17.51,28.12 12.08,20.50 21.39,21.39 20.50,12.08 28.12,17.51" fill="#D97757"/>
+</svg>

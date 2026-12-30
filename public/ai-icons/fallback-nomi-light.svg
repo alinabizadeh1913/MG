@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Nomi logo</title><desc id="desc">Bundled offline vector fallback for Nomi.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M13 49V15h7l24 23V15h7v34h-7L20 26v23Z" fill="#E477A4"/><path d="M47 9c4-5 12-2 12 4 0 6-12 12-12 12S35 19 35 13c0-6 8-9 12-4Z" fill="#E477A4" opacity=".65"/>
+</svg>

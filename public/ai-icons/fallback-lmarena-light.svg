@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">LMArena logo</title><desc id="desc">Bundled offline vector fallback for LMArena.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M9 49 25 15h14l16 34H43l-4-9H25l-4 9Z" fill="none" stroke="#286BC7" stroke-width="5" stroke-linejoin="round"/><path d="M28 32h8" stroke="#286BC7" stroke-width="5" stroke-linecap="round"/>
+</svg>

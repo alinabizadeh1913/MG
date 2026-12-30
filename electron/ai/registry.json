@@ -1,0 +1,212 @@
+{
+  "reviewed": "2026-12-25",
+  "note": "Only facts marked 'verified' were checked against an official page. Everything else is shown as unavailable rather than guessed. Pricing and free tiers change: always confirm on the provider's site.",
+  "providers": {
+    "gemini": {
+      "verified": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sourceCopyDate": "2026-10-27",
+      "free": {
+        "policy": "limited-free-tier",
+        "models": [
+          "gemini-3.8-flash",
+          "gemini-3.6-flash",
+          "gemini-3.5-flash-lite",
+          "gemini-3.1-flash-lite",
+          "gemini-3-flash-preview",
+          "gemini-2.5-pro"
+        ],
+        "dataUse": "On the free tier Google states that content may be used to improve its products (see the pricing page).",
+        "limits": "Free-tier rate limits are lower and vary by account, project and region. The same model IDs can be billable on a paid Google Cloud billing account; MARGYN cannot inspect the provider billing tier. Verify the account plan and current pricing before use."
+      },
+      "paid": [
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "input": "$2.00 per 1M tokens until 30 Nov 2026, then $4.00",
+          "output": "$10.00 per 1M tokens until 30 Nov 2026, then $20.00",
+          "note": "Not available on the free tier."
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "input": "$2.00 per 1M tokens (prompts up to 200k), $4.00 above",
+          "output": "$12.00 per 1M tokens (up to 200k), $18.00 above",
+          "note": "Not available on the free tier."
+        }
+      ],
+      "links": {
+        "getKey": "https://aistudio.google.com/apikey",
+        "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
+        "rateLimits": "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "billing": "https://ai.google.dev/gemini-api/docs/billing"
+      }
+    },
+    "openrouter": {
+      "verified": false,
+      "free": {
+        "policy": "dynamic",
+        "rule": "A model is treated as free only when its id ends in \":free\" or the live OpenRouter catalog reports zero prompt and completion price.",
+        "dataUse": "Free routes are served by third-party providers; check each model's data policy on OpenRouter.",
+        "models": [
+          "openrouter/free"
+        ],
+        "limits": "Free variants ending in :free and the openrouter/free router are zero-priced routes. Other models with $0 current pricing may not use the :free suffix; use the live Models catalogue and confirm pricing before selecting them."
+      },
+      "paid": [],
+      "links": {
+        "site": "https://openrouter.ai/",
+        "getKey": "https://openrouter.ai/settings/keys",
+        "credits": "https://openrouter.ai/settings/credits",
+        "pricing": "https://openrouter.ai/models"
+      }
+    },
+    "groq": {
+      "verified": true,
+      "free": {
+        "policy": "limited-free-tier",
+        "models": [
+          "openai/gpt-oss-120b",
+          "openai/gpt-oss-20b",
+          "openai/gpt-oss-safeguard-20b",
+          "qwen/qwen3.8-27b"
+        ],
+        "limits": "These exact model IDs are shown in Groq Free Plan Limits. The same model IDs have Developer-tier prices; MARGYN cannot inspect your Groq account tier from GET /models. Verify that the account remains on Groq Free tier before relying on zero-cost use."
+      },
+      "paid": [],
+      "links": {
+        "site": "https://console.groq.com/",
+        "getKey": "https://console.groq.com/keys",
+        "pricing": "https://groq.com/pricing"
+      },
+      "source": "https://console.groq.com/docs/rate-limits",
+      "sourceCopyDate": "2026-12-25",
+      "note": "Groq exposes a rate-limited Free plan and a separately billed Developer tier. The model catalogue does not reveal which plan your API key belongs to; verify account tier and current billing in the Groq console."
+    },
+    "openai": {
+      "verified": false,
+      "free": {
+        "policy": "none-known",
+        "models": []
+      },
+      "paid": [],
+      "links": {
+        "site": "https://platform.openai.com/",
+        "getKey": "https://platform.openai.com/api-keys",
+        "pricing": "https://openai.com/api/pricing/"
+      },
+      "note": "ChatGPT subscriptions do not include API credits. API usage is billed separately on the OpenAI platform."
+    },
+    "anthropic": {
+      "verified": false,
+      "free": {
+        "policy": "none-known",
+        "models": []
+      },
+      "paid": [],
+      "links": {
+        "site": "https://console.anthropic.com/",
+        "getKey": "https://console.anthropic.com/settings/keys",
+        "pricing": "https://www.anthropic.com/pricing"
+      },
+      "note": "Claude.ai subscriptions do not include API credits. API usage is billed separately in the Anthropic Console."
+    },
+    "deepseek": {
+      "verified": false,
+      "free": {
+        "policy": "none-known",
+        "models": []
+      },
+      "paid": [],
+      "links": {
+        "site": "https://platform.deepseek.com/",
+        "getKey": "https://platform.deepseek.com/api_keys",
+        "pricing": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    },
+    "qwen": {
+      "verified": false,
+      "free": {
+        "policy": "unverified-free-tier",
+        "models": [],
+        "limits": "Alibaba Model Studio may grant introductory free quota depending on region and account. MARGYN cannot verify it."
+      },
+      "paid": [],
+      "links": {
+        "site": "https://modelstudio.console.alibabacloud.com/"
+      }
+    },
+    "mistral": {
+      "verified": false,
+      "free": {
+        "policy": "unverified-free-tier",
+        "models": [],
+        "limits": "Mistral has offered a rate-limited free plan; MARGYN has not verified current terms."
+      },
+      "paid": [],
+      "links": {
+        "site": "https://console.mistral.ai/"
+      }
+    },
+    "xai": {
+      "verified": false,
+      "free": {
+        "policy": "none-known",
+        "models": []
+      },
+      "paid": [],
+      "links": {
+        "site": "https://console.x.ai/"
+      }
+    },
+    "custom": {
+      "verified": false,
+      "free": {
+        "policy": "unverified-free-tier",
+        "models": []
+      },
+      "paid": [],
+      "links": {},
+      "note": "Custom OpenAI-compatible endpoints are supported. Enter the endpoint base URL and API key supplied by the service; MARGYN does not infer its pricing or free-tier eligibility."
+    },
+    "bazaarlink": {
+      "verified": false,
+      "free": {
+        "policy": "exact-no-paid-fallback-allow-list",
+        "models": [
+          "qwen/qwen3.7-flash:free"
+        ]
+      },
+      "paid": [],
+      "links": {
+        "site": "https://bazaarlink.ai"
+      },
+      "note": "BazaarLink.ai OpenAI-compatible provider. Exact allow-listed free models are hard-verified with X-Free-Fallback: false; MARGYN rejects any response that reports paid fallback. Other provider free tiers are account-dependent and are not treated as guaranteed free."
+    },
+    "cloudflare": {
+      "verified": false,
+      "free": {
+        "policy": "unverified-free-tier",
+        "models": [],
+        "limits": "Cloudflare Workers AI documents free daily limits that reset; confirm in your Cloudflare dashboard."
+      },
+      "paid": [],
+      "links": {
+        "site": "https://developers.cloudflare.com/workers-ai/",
+        "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      }
+    },
+    "requesty": {
+      "verified": false,
+      "free": {
+        "policy": "unverified-free-tier",
+        "models": [],
+        "limits": "Requesty may expose free or trial routes depending on account. Confirm in the Requesty console."
+      },
+      "paid": [],
+      "links": {
+        "site": "https://requesty.ai/"
+      }
+    }
+  }
+}

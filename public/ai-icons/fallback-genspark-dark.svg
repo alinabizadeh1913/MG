@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Genspark logo</title><desc id="desc">Bundled offline vector fallback for Genspark.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#202938" stroke="#3A4659" stroke-width="1.5"/>
+<path d="M32 6 38 25 58 32 38 39 32 58 25 39 6 32 25 25Z" fill="#6158D8"/><path d="M49 7 52 15 60 18 52 21 49 29 46 21 38 18 46 15Z" fill="#6158D8" opacity=".65"/>
+</svg>

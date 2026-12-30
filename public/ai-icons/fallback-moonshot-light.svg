@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Moonshot logo</title><desc id="desc">Bundled offline vector fallback for Moonshot.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M44 9a24 24 0 1 0 11 43A25 25 0 0 1 44 9Z" fill="#151515"/><path d="M22 23l20 7-20 7" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Pi logo</title><desc id="desc">Bundled offline vector fallback for Pi.</desc>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="1.5"/>
+<path d="M13 22h39M23 22v28M43 22v28" fill="none" stroke="#635BBA" stroke-width="6" stroke-linecap="round"/><path d="M41 43h8" stroke="#635BBA" stroke-width="6" stroke-linecap="round"/>
+</svg>

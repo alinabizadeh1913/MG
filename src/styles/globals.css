@@ -1,0 +1,1726 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   MARGYN — GLOBAL STYLES
+========================================================= */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-Bold.ttf") format("truetype");
+}
+
+/* --- Persian / Arabic script: Vazirmatn (the project's only Persian font) --- */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/VazirMatn-Regular.ttf") format("truetype");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --font-sans:
+    "Vazirmatn", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --titlebar-height: 36px;
+  --rail-width: 68px;
+
+  /* ---------- Dark graphite base (RGB channels) ----------
+     Cool charcoal surfaces — deeper than the Ink Navy accent so
+     logo-blue buttons/highlights still pop with clear contrast.
+     deep (canvas) < panel (surface) < raise (hover / selected) < line     */
+  --nm-deep: 17 20 26;
+  --nm-panel: 24 28 36;
+  --nm-raise: 33 38 48;
+  --nm-line: 48 55 68;
+  --nm-text: 236 240 246;
+  /* Silver wordmark base keeps one white highlight visibly distinct in dark mode. */
+  --mg-wordmark-base: var(--nm-text);
+  --nm-muted: 158 168 184;
+  --nm-dim: 126 136 154;
+  --nm-faint: 128 139 158;
+  --nm-accent: 43 82 130;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 43 82 130;
+  --nm-accent-text-dark: 103 149 205;
+  --nm-accent-text: var(--nm-accent-text-light);
+  --nm-hot: var(--nm-accent-text);
+  --nm-warning-strong: #fbbf24;
+  --nm-ember: 138 164 197;
+  --nm-deep-red: 14 41 74;
+  /* Accent fills, soft surfaces and borders are derived from the active
+     accent + active neutral surface; no theme-specific hard-coded swatches. */
+  --nm-accent-soft: color-mix(in srgb, rgb(var(--nm-accent)) 10%, rgb(var(--nm-panel)));
+  --nm-accent-wash: color-mix(in srgb, rgb(var(--nm-accent)) 6%, rgb(var(--nm-panel)));
+  --nm-accent-border: color-mix(in srgb, rgb(var(--nm-accent)) 42%, rgb(var(--nm-line)));
+
+  /* hairlines — slightly brighter so panels read on the softer canvas */
+  --nm-edge: rgba(255, 255, 255, 0.08);
+  --nm-edge-strong: rgba(255, 255, 255, 0.14);
+  --nm-hi: rgba(255, 255, 255, 0.06);
+  --nm-lo: rgba(12, 12, 18, 0.42);
+
+  /* ---------- Elevation (all static, tiny, GPU-cached) ---------- */
+  --nm-raised: inset 0 1px 0 var(--nm-hi), 0 1px 2px rgba(12, 12, 18, 0.28);
+  --nm-raised-sm: inset 0 1px 0 var(--nm-hi), 0 1px 1px rgba(12, 12, 18, 0.24);
+  --nm-inset: inset 0 0 0 1px var(--nm-edge);
+  --nm-inset-sm: inset 0 0 0 1px var(--nm-edge);
+  --nm-float: 0 12px 32px -12px rgba(12, 12, 18, 0.55), 0 0 0 1px var(--nm-edge);
+  --nm-pop: 0 0 0 1px var(--nm-edge);
+  /* glows: one soft, low-alpha halo — never stacked */
+  --nm-glow: 0 0 0 1px rgb(var(--nm-accent) / 0.35),
+    0 4px 18px -6px rgb(var(--nm-accent) / 0.4);
+  --nm-glow-sm: 0 0 6px rgb(var(--nm-accent) / 0.35);
+  --nm-glow-ok: 0 0 0 1px rgba(16, 185, 129, 0.3),
+    0 4px 14px -6px rgba(16, 185, 129, 0.35);
+  --nm-glow-warn: 0 0 0 1px rgba(245, 158, 11, 0.3),
+    0 4px 14px -6px rgba(245, 158, 11, 0.35);
+
+  --mg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* legacy aliases (kept so nothing referencing the old tokens breaks) */
+  --mg-bg: rgb(var(--nm-deep));
+  --mg-surface: rgb(var(--nm-panel));
+  --mg-surface-2: rgb(var(--nm-raise));
+  --mg-border: rgb(var(--nm-line));
+  --mg-text: rgb(var(--nm-text));
+  --mg-muted: rgb(var(--nm-muted));
+  --mg-accent: rgb(var(--nm-accent));
+  --mg-accent-hot: rgb(var(--nm-hot));
+  --mg-accent-text: rgb(var(--nm-accent-text));
+  --mg-accent-ink: rgb(var(--nm-accent-ink));
+  --mg-accent-soft: var(--nm-accent-soft);
+  --mg-accent-deep: rgb(var(--nm-deep-red));
+  --mg-ember: rgb(var(--nm-ember));
+}
+
+html {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  /* Flat colour: no fixed gradients -> no repaint on scroll, minimum GPU. */
+  background-color: rgb(var(--nm-deep));
+  color: rgb(var(--nm-text));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeSpeed;
+  transition: background-color 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   THEME ACCENTS — calibrated, independent from neutral surfaces.
+   `--nm-accent` is the brand colour used for solid fills. The separate
+   `--nm-accent-ink` guarantees readable text ON those fills, while
+   `--nm-accent-text-light/dark` guarantee readable accent text on soft
+   surfaces in each appearance mode. Ink Navy is intentionally fixed.
+========================================================= */
+html[data-accent="slate"] {
+  --nm-accent: 43 82 130;             /* #2B5282 — MARGYN Ink Navy (locked) */
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 43 82 130;
+  --nm-accent-text-dark: 103 149 205;
+  --nm-ember: 138 164 197;
+  --nm-deep-red: 14 41 74;
+}
+html[data-accent="red"] {
+  --nm-accent: 198 40 61;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 184 37 57;
+  --nm-accent-text-dark: 226 110 125;
+  --nm-ember: 229 104 122;
+  --nm-deep-red: 133 24 42;
+}
+html[data-accent="blue"] {
+  --nm-accent: 40 102 215;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 36 93 195;
+  --nm-accent-text-dark: 105 149 227;
+  --nm-ember: 116 160 240;
+  --nm-deep-red: 24 66 150;
+}
+html[data-accent="yellow"] {
+  /* Refined golden yellow replaces the eye-straining pure #FFFF00. */
+  --nm-accent: 201 154 22;
+  --nm-accent-ink: 17 24 39;
+  --nm-accent-text-light: 126 97 14;
+  --nm-accent-text-dark: 201 154 22;
+  --nm-ember: 234 187 54;
+  --nm-deep-red: 120 87 8;
+}
+html[data-accent="orange"] {
+  /* Tangerine — pure orange (#E07624), distinct from Coral */
+  --nm-accent: 224 118 36;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 184 96 28;
+  --nm-accent-text-dark: 236 148 72;
+  --nm-ember: 232 142 70;
+  --nm-deep-red: 140 68 18;
+}
+html[data-accent="green"] {
+  --nm-accent: 30 121 72;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 28 111 66;
+  --nm-accent-text-dark: 42 169 100;
+  --nm-ember: 79 168 117;
+  --nm-deep-red: 17 82 48;
+}
+html[data-accent="brown"] {
+  --nm-accent: 135 83 26;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 135 83 26;
+  --nm-accent-text-dark: 210 129 40;
+  --nm-ember: 201 153 98;
+  --nm-deep-red: 87 50 13;
+}
+html[data-accent="purple"] {
+  --nm-accent: 112 67 198;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 112 67 198;
+  --nm-accent-text-dark: 162 133 218;
+  --nm-ember: 161 135 220;
+  --nm-deep-red: 73 39 139;
+}
+html[data-accent="aqua"] {
+  --nm-accent: 20 122 145;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 18 107 128;
+  --nm-accent-text-dark: 27 163 193;
+  --nm-ember: 64 163 181;
+  --nm-deep-red: 10 75 91;
+}
+html[data-accent="rose"] {
+  /* A quieter rose: less fluorescent while retaining the same hue family. */
+  --nm-accent: 190 66 111;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 167 58 97;
+  --nm-accent-text-dark: 209 122 154;
+  --nm-ember: 215 124 159;
+  --nm-deep-red: 125 35 69;
+}
+html[data-accent="teal"] {
+  --nm-accent: 20 118 110;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 19 109 102;
+  --nm-accent-text-dark: 28 166 154;
+  --nm-ember: 77 167 159;
+  --nm-deep-red: 9 72 67;
+}
+html[data-accent="indigo"] {
+  --nm-accent: 81 72 187;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 81 72 187;
+  --nm-accent-text-dark: 144 139 212;
+  --nm-ember: 143 137 217;
+  --nm-deep-red: 47 42 116;
+}
+html[data-accent="coral"] {
+  /* Coral — pink-salmon (#CE5C62), far from Tangerine orange */
+  --nm-accent: 206 92 98;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 180 78 84;
+  --nm-accent-text-dark: 228 132 138;
+  --nm-ember: 222 128 134;
+  --nm-deep-red: 130 48 54;
+}
+html[data-accent="lime"] {
+  --nm-accent: 109 146 31;
+  --nm-accent-ink: 17 24 39;
+  --nm-accent-text-light: 81 108 23;
+  --nm-accent-text-dark: 123 165 35;
+  --nm-ember: 157 185 82;
+  --nm-deep-red: 67 91 17;
+}
+html[data-accent="magenta"] {
+  --nm-accent: 161 62 168;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 151 58 158;
+  --nm-accent-text-dark: 199 118 204;
+  --nm-ember: 194 116 197;
+  --nm-deep-red: 99 35 104;
+}
+html[data-accent="gold"] {
+  --nm-accent: 154 104 20;
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 132 89 17;
+  --nm-accent-text-dark: 202 136 26;
+  --nm-ember: 193 151 74;
+  --nm-deep-red: 101 66 11;
+}
+
+/* Snow Pearl — a deliberately soft snow-white / ivory-white hybrid.
+   No pure #fff page background: the deepest layer is cool snow and raised
+   reading surfaces are a subtle warm pearl to reduce visual glare. */
+html[data-mode="light"] {
+  color-scheme: light;
+  --nm-deep: 246 248 251;
+  --nm-panel: 253 252 248;
+  --nm-raise: 239 243 248;
+  --nm-line: 210 218 230;
+  --nm-text: 28 34 46;
+  /* Stronger icon/label neutrals so Snow Pearl + Ink Navy stays legible */
+  --nm-muted: 68 78 96;
+  --nm-dim: 92 104 124;
+  /* Placeholder / helper text now clears WCAG AA on Snow Pearl surfaces. */
+  --nm-faint: 101 111 128;
+  --nm-warning-strong: #92400e;
+  --nm-accent-text: var(--nm-accent-text-light);
+  --nm-hot: var(--nm-accent-text-light);
+
+  --nm-edge: rgba(46, 58, 76, 0.11);
+  --nm-edge-strong: rgba(46, 58, 76, 0.18);
+  --nm-hi: rgba(255, 255, 255, 0.82);
+  --nm-lo: rgba(37, 48, 64, 0.09);
+
+  --nm-raised: inset 0 1px 0 var(--nm-hi), 0 1px 3px rgba(34, 48, 67, 0.075);
+  --nm-raised-sm: inset 0 1px 0 var(--nm-hi), 0 1px 2px rgba(34, 48, 67, 0.055);
+  --nm-inset: inset 0 0 0 1px var(--nm-edge);
+  --nm-inset-sm: inset 0 0 0 1px var(--nm-edge);
+  --nm-float: 0 14px 36px -16px rgba(32, 45, 64, 0.20), 0 0 0 1px var(--nm-edge);
+  --nm-pop: 0 0 0 1px var(--nm-edge);
+  --nm-glow: 0 0 0 1px rgb(var(--nm-accent) / 0.25), 0 4px 18px -6px rgb(var(--nm-accent) / 0.24);
+  --nm-glow-sm: 0 0 6px rgb(var(--nm-accent) / 0.22);
+  --nm-glow-ok: 0 0 0 1px rgba(16, 185, 129, 0.22), 0 4px 14px -6px rgba(16, 185, 129, 0.20);
+  --nm-glow-warn: 0 0 0 1px rgba(245, 158, 11, 0.22), 0 4px 14px -6px rgba(245, 158, 11, 0.18);
+}
+
+html[data-mode="dark"] {
+  color-scheme: dark;
+  /* A slightly softer silver base gives the single white sweep enough contrast. */
+  --mg-wordmark-base: 194 204 218;
+  --nm-accent-text: var(--nm-accent-text-dark);
+  --nm-hot: var(--nm-accent-text-dark);
+}
+html[data-mode="light"] body { color-scheme: light; }
+
+/* =========================================================
+   BRAND PALETTE LOCK — Brand entry surfaces and identity elements
+   The named brand surfaces and identity controls are the permanent MARGYN
+   brand signature. Their accent/interaction colour is always Ink Navy (#2B5282),
+   regardless of the user's global accent selection. Neutral surfaces,
+   typography and borders still inherit the active light/dark mode.
+   Keep this scope local to explicit brand elements: never move it to html, body or the AppShell root.
+========================================================= */
+.mg-brand-locked {
+  --nm-accent: 43 82 130;              /* Ink Navy — #2B5282 */
+  --nm-accent-ink: 255 255 255;
+  --nm-accent-text-light: 43 82 130;
+  --nm-accent-text-dark: 103 149 205;
+  --nm-accent-text: var(--nm-accent-text-light);
+  --nm-hot: var(--nm-accent-text-light);
+  --nm-ember: 138 164 197;
+  --nm-deep-red: 14 41 74;
+
+  /* Recompute all dependent accent surfaces locally, not from the selected theme. */
+  --nm-accent-soft: color-mix(in srgb, rgb(var(--nm-accent)) 10%, rgb(var(--nm-panel)));
+  --nm-accent-wash: color-mix(in srgb, rgb(var(--nm-accent)) 6%, rgb(var(--nm-panel)));
+  --nm-accent-border: color-mix(in srgb, rgb(var(--nm-accent)) 42%, rgb(var(--nm-line)));
+  --nm-glow: 0 0 0 1px rgb(var(--nm-accent) / 0.32),
+    0 4px 18px -6px rgb(var(--nm-accent) / 0.34);
+  --nm-glow-sm: 0 0 6px rgb(var(--nm-accent) / 0.28);
+
+  /* Legacy aliases must also be re-bound at the local scope. */
+  --mg-accent: rgb(var(--nm-accent));
+  --mg-accent-hot: rgb(var(--nm-hot));
+  --mg-accent-text: rgb(var(--nm-accent-text));
+  --mg-accent-ink: rgb(var(--nm-accent-ink));
+  --mg-accent-soft: var(--nm-accent-soft);
+  --mg-accent-deep: rgb(var(--nm-deep-red));
+  --mg-ember: rgb(var(--nm-ember));
+  --mg-wordmark-base: var(--nm-text);
+}
+
+/* The selected appearance mode remains authoritative for readable accent text
+   and the wordmark's neutral base; only the brand hue itself is locked. */
+html[data-mode="dark"] .mg-brand-locked {
+  --nm-accent-text: var(--nm-accent-text-dark);
+  --nm-hot: var(--nm-accent-text-dark);
+  --mg-wordmark-base: 194 204 218;
+}
+html[data-mode="light"] .mg-brand-locked {
+  --nm-accent-text: var(--nm-accent-text-light);
+  --nm-hot: var(--nm-accent-text-light);
+  --nm-glow: 0 0 0 1px rgb(var(--nm-accent) / 0.25),
+    0 4px 18px -6px rgb(var(--nm-accent) / 0.24);
+  --nm-glow-sm: 0 0 6px rgb(var(--nm-accent) / 0.22);
+  --mg-wordmark-base: var(--nm-text);
+}
+
+/* The Electron title-bar version chip is part of the fixed MARGYN wordmark. */
+.mg-titlebar-brand .mg-titlebar-version {
+  color: rgb(var(--nm-accent));
+  border-color: rgb(var(--nm-accent) / 0.35);
+  background-color: rgb(var(--nm-accent) / 0.14);
+}
+.mg-titlebar-brand .mg-titlebar-version:hover {
+  border-color: rgb(var(--nm-accent) / 0.48);
+  background-color: rgb(var(--nm-accent) / 0.18);
+}
+
+/* Neutral control states must remain readable in Snow Pearl. */
+html[data-mode="light"] .text-white\/70,
+html[data-mode="light"] .text-white\/60,
+html[data-mode="light"] .text-white\/30 {
+  color: rgb(var(--nm-muted));
+}
+html[data-mode="light"] .hover\:text-white:hover,
+html[data-mode="light"] .group:hover .group-hover\:text-white {
+  color: rgb(var(--nm-text));
+}
+html[data-mode="light"] .bg-white\/5,
+html[data-mode="light"] .bg-white\/10,
+html[data-mode="light"] .bg-white\/15,
+html[data-mode="light"] .bg-white\/20,
+html[data-mode="light"] .bg-white\/\[0\.15\],
+html[data-mode="light"] .hover\:bg-white\/5:hover,
+html[data-mode="light"] .hover\:bg-white\/\[0\.06\]:hover {
+  background-color: rgb(var(--nm-raise));
+}
+html[data-mode="light"] .text-emerald-200,
+html[data-mode="light"] .text-emerald-300,
+html[data-mode="light"] .text-emerald-400,
+html[data-mode="light"] .text-emerald-500,
+html[data-mode="light"] .text-emerald-600 { color: #047857; }
+html[data-mode="light"] .text-rose-300,
+html[data-mode="light"] .text-rose-400,
+html[data-mode="light"] .text-rose-500 { color: #be123c; }
+html[data-mode="light"] .text-rose-600 { color: #9f1239; }
+html[data-mode="light"] .text-red-400,
+html[data-mode="light"] .text-red-300,
+html[data-mode="light"] .text-red-500 { color: #b91c1c; }
+html[data-mode="light"] .text-amber-300,
+html[data-mode="light"] .text-amber-400 { color: #92400e; }
+html[data-mode="light"] .text-amber-400\/90 { color: #92400e; }
+html[data-mode="light"] .text-amber-500 { color: #92400e; }
+html[data-mode="light"] .bg-emerald-500 { background-color: #047857; }
+html[data-mode="light"] .hover\:bg-emerald-600:hover { background-color: #065f46; }
+html[data-mode="light"] .bg-rose-500 { background-color: #be123c; }
+html[data-mode="light"] .hover\:bg-rose-600:hover { background-color: #9f1239; }
+html[data-mode="light"] .bg-red-600 { background-color: #b91c1c; }
+html[data-mode="light"] .ring-offset-zinc-800 { --tw-ring-offset-color: rgb(var(--nm-panel)); }
+
+/* =========================================================
+   Scrollbars — thin, quiet
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--nm-line));
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--nm-dim));
+  background-clip: padding-box;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   MARGYN — Custom Cursors (Digital Stylus & Eraser)
+   ✅ تغییر: استفاده از Base64 برای لود تضمینی در الکترون
+========================================================= */
+
+.cursor-pen {
+  cursor:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTcgNEwyMSA4TDkgMjBMNCAyMUw1IDE2TDE3IDRaIiBmaWxsPSJibGFjayIgb3BhY2l0eT0iMC40IiBmaWx0ZXI9ImJsdXIoMS41cHgpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLCAxKSIvPjxwYXRoIGQ9Ik0xNiAzTDIxIDhMOSAyMEwzIDIxTDQgMTVMMTYgM1oiIGZpbGw9IiMxODE4MWIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNCAxNUw5IDIwTDMgMjFMNCAxNVoiIGZpbGw9IiMzOGJkZjgiLz48cGF0aCBkPSJNMTQgNUwxOSAxMCIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+")
+      3 21,
+    crosshair !important;
+}
+
+.cursor-eraser {
+  cursor:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTMgNEwyMCAxMUwxMSAyMEg0VjEzTDEzIDRaIiBmaWxsPSIjMTgxODFiIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTEzIDRMMTggOUw5IDE4SDRWMTNMMTMgNFoiIGZpbGw9IiNmNDNmNWUiIG9wYWNpdHk9IjAuMyIvPjxwYXRoIGQ9Ik0xMyA0TDIwIDExIiBzdHJva2U9IiNmNDNmNWUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNCAxM0gxMyIgc3Ryb2tlPSIjZjQzZjVlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNCIgY3k9IjIwIiByPSIxLjUiIGZpbGw9IiNmNDNmNWUiIG9wYWNpdHk9IjAuOCIvPjwvc3ZnPg==")
+      4 20,
+    crosshair !important;
+}
+
+/* =========================================================
+   Splash Screen Animations (transform/opacity only)
+========================================================= */
+
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loadingBar 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Pen input: system cursor is replaced by the software cursor sprite */
+.soft-cursor {
+  cursor: none !important;
+}
+
+/* =========================================================
+   MARGYN — Design system polish
+========================================================= */
+
+::selection {
+  /* Selection is a translucent accent wash; body ink stays theme-aware. */
+  background: rgb(var(--nm-accent) / 0.28);
+  color: rgb(var(--nm-text));
+}
+
+/* Keyboard / pen-hover focus ring */
+:where(button, [role="button"], a, input, select, textarea):focus-visible {
+  outline: 2px solid rgb(var(--nm-hot) / 0.8);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+:where(input, textarea, select):focus {
+  outline: none;
+}
+
+button:not(:disabled),
+[role="button"] {
+  transition-timing-function: var(--mg-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+input,
+textarea {
+  caret-color: var(--mg-accent-hot);
+}
+
+.animate-in {
+  animation-timing-function: var(--mg-ease);
+}
+
+.mg-glow {
+  box-shadow: var(--nm-glow);
+}
+
+/* Theme-matched outline for floating reader controls and toolbars.
+   The accent is read from --nm-accent, so every theme switch updates it
+   automatically without React state or per-component colour logic. */
+.mg-theme-border {
+  border-color: rgb(var(--nm-accent) / 0.30);
+  transition: border-color 0.18s ease;
+}
+.mg-theme-border:hover {
+  border-color: rgb(var(--nm-accent) / 0.43);
+}
+.mg-theme-border:focus-visible {
+  border-color: rgb(var(--nm-accent) / 0.52);
+  outline: 2px solid rgb(var(--nm-accent) / 0.12);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   OBSIDIAN STUDIO — role based surfaces
+   Hairline borders + 1px top highlight. No dual neumorphic shadows.
+   Lives in @layer components, so any explicit Tailwind `shadow-*`
+   utility on an element still wins.
+========================================================= */
+
+@layer components {
+  /* Surfaces: panels / cards / buttons */
+  [class~="bg-nm-panel"][class*="rounded"]:not([class*="rounded-full"]),
+  [class~="bg-nm-raise"][class*="rounded"]:not([class*="rounded-full"]) {
+    box-shadow: var(--nm-raised-sm);
+  }
+  [class~="bg-nm-panel"][class*="rounded-2xl"],
+  [class~="bg-nm-panel"][class*="rounded-3xl"],
+  [class~="bg-nm-raise"][class*="rounded-2xl"],
+  [class~="bg-nm-raise"][class*="rounded-3xl"] {
+    box-shadow: var(--nm-raised);
+  }
+
+  /* Wells: icon holders, info bars, read-outs — hairline only */
+  [class~="bg-nm-deep"][class*="rounded"]:not([class*="rounded-full"]) {
+    box-shadow: var(--nm-inset-sm);
+  }
+
+  /* Primary (accent) buttons: soft single halo */
+  [class~="bg-nm-accent"][class*="rounded"]:not([class*="rounded-full"]) {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 4px 14px -6px rgb(var(--nm-accent) / 0.5);
+  }
+
+  [class~="bg-nm-line"][class*="rounded"]:not([class*="rounded-full"]) {
+    box-shadow: var(--nm-pop);
+  }
+
+  /* Text fields: flat dark well with a hairline, accent ring on focus */
+  :is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"], [type="color"]):not([class~="bg-transparent"]) {
+    background-color: rgb(var(--nm-deep));
+    box-shadow: inset 0 0 0 1px var(--nm-edge);
+    border-color: transparent;
+    transition: box-shadow 0.15s ease;
+  }
+  :is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"], [type="color"]):not([class~="bg-transparent"]):focus {
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--nm-accent) / 0.65),
+      0 0 0 3px rgb(var(--nm-accent) / 0.12);
+  }
+
+  button:not(:disabled):hover {
+    transition-property: color, background-color, box-shadow, scale, opacity,
+      border-color;
+  }
+}
+
+/* Range sliders: slim track, crisp knob */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--nm-line));
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(var(--nm-text));
+  box-shadow:
+    0 0 0 3px rgb(var(--nm-accent) / 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  border: 0;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: rgb(var(--nm-accent));
+}
+
+/* Overlays: plain dim, no blur */
+[class*="bg-black/6"],
+[class*="bg-black/5"] {
+  background-color: rgba(17, 20, 28, 0.62);
+}
+html[data-mode="light"] [class*="bg-black/6"],
+html[data-mode="light"] [class*="bg-black/5"] {
+  background-color: rgba(25, 32, 44, 0.48);
+}
+
+/* =========================================================
+   OBSIDIAN STUDIO — signature pieces
+========================================================= */
+
+/* Left navigation rail */
+.mg-rail-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: rgb(var(--nm-muted));
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+.mg-rail-btn:hover {
+  color: rgb(var(--nm-text));
+  background-color: rgb(var(--nm-raise));
+}
+html[data-mode="light"] .mg-rail-btn {
+  color: rgb(var(--nm-muted));
+}
+html[data-mode="light"] .mg-rail-btn:hover {
+  color: rgb(var(--nm-text));
+}
+.mg-rail-btn[data-active="true"] {
+  color: rgb(var(--nm-hot));
+  background-color: rgb(var(--nm-accent) / 0.12);
+}
+.mg-rail-btn[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: rgb(var(--nm-accent));
+  box-shadow: 0 0 10px rgb(var(--nm-accent) / 0.55);
+}
+/* Rail tooltip (CSS only — zero JS) */
+.mg-rail-btn::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  translate: -4px -50%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgb(var(--nm-raise));
+  box-shadow: 0 0 0 1px var(--nm-edge-strong);
+  color: rgb(var(--nm-text));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease;
+  z-index: 300;
+}
+.mg-rail-btn:hover::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* Subtle dotted canvas texture for empty / hero areas (static, no animation) */
+.mg-dots {
+  background-image: radial-gradient(
+    rgb(var(--nm-line) / 0.7) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* Solid panel + dots — for empty-state cards that need an opaque surface */
+.mg-dots-panel {
+  background-color: rgb(var(--nm-panel));
+  background-image: radial-gradient(
+    rgb(var(--nm-line) / 0.7) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* Subtle perspective grid for non-reader pages.
+   Lines follow the theme (--nm-line). A radial mask keeps the centre
+   softly visible and fades the pattern completely toward the edges. */
+/* Page atmosphere grid — whisper-quiet, single shell only, never nested.
+   z-index:-1 keeps lines strictly under UI chrome/cards. */
+.mg-grid-bg {
+  position: relative;
+  isolation: isolate;
+}
+.mg-grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  /* Dot field (replaces line grid) — same atmosphere mask as before */
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-position: center top;
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 52% at 50% 38%,
+    rgb(17, 20, 26) 0%,
+    rgba(17, 20, 26, 0.62) 30%,
+    rgba(17, 20, 26, 0.22) 55%,
+    rgba(17, 20, 26, 0.05) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 62% 52% at 50% 38%,
+    rgb(17, 20, 26) 0%,
+    rgba(17, 20, 26, 0.62) 30%,
+    rgba(17, 20, 26, 0.22) 55%,
+    rgba(17, 20, 26, 0.05) 75%,
+    transparent 100%
+  );
+}
+html[data-mode="light"] .mg-grid-bg::before {
+  background-image: radial-gradient(
+    rgba(30, 42, 60, 0.09) 1px,
+    transparent 1px
+  );
+}
+html[data-mode="dark"] .mg-grid-bg::before {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px
+  );
+}
+
+/* Hero aurora: one static radial gradient (replaces big blurred blobs) */
+.mg-aurora {
+  background:
+    radial-gradient(
+      60% 55% at 15% 0%,
+      rgb(var(--nm-accent) / 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 50% at 100% 100%,
+      rgb(var(--nm-ember) / 0.06),
+      transparent 70%
+    );
+}
+
+/* Page glow: theme-coloured light in the top-left and bottom-right corners of a page.
+   Sits on the fixed-size page wrapper, so it stays put while the content scrolls. */
+.mg-page-glow {
+  background-color: rgb(var(--nm-deep));
+  background-image:
+    radial-gradient(
+      ellipse 55% 60% at 0% 0%,
+      rgb(var(--nm-accent) / 0.15),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 55% at 100% 100%,
+      rgb(var(--nm-accent) / 0.13),
+      transparent 70%
+    );
+}
+
+/* Document card */
+.mg-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  background-color: rgb(var(--nm-panel));
+  background: rgb(var(--nm-panel));
+  box-shadow: inset 0 0 0 1px var(--nm-edge);
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    translate 0.18s var(--mg-ease);
+}
+.mg-card:hover {
+  background: rgb(var(--nm-raise));
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--nm-accent) / 0.4),
+    0 12px 28px -14px rgba(0, 0, 0, 0.7);
+  translate: 0 -2px;
+}
+
+/* Generic card hover: border picks up the active accent (follows the theme colour) */
+.mg-hover {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+.mg-hover:hover {
+  border-color: rgb(var(--nm-accent) / 0.4);
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.7);
+}
+.mg-hover-danger:hover {
+  border-color: rgb(244 63 94 / 0.5);
+}
+
+/* Skip painting off-screen sections (cheap scroll perf) */
+.mg-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Rail logo button (Home): a permanent Ink Navy brand control.
+   The lock is local to this button; the rest of the navigation rail keeps
+   following the user's selected global accent. */
+.mg-rail-logo {
+  position: relative;
+  cursor: pointer;
+  border-color: rgb(var(--nm-accent) / 0.34);
+  box-shadow: 0 0 0 1px rgb(var(--nm-accent) / 0.05);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+.mg-rail-logo:hover,
+.mg-rail-logo:focus-visible {
+  background-color: color-mix(in srgb, rgb(var(--nm-accent)) 9%, rgb(var(--nm-panel)));
+  border-color: rgb(var(--nm-accent) / 0.76);
+  box-shadow: 0 0 0 2px rgb(var(--nm-accent) / 0.12),
+    0 3px 12px -5px rgb(var(--nm-accent) / 0.34);
+}
+.mg-rail-logo:focus-visible {
+  outline: 2px solid rgb(var(--nm-accent) / 0.82);
+  outline-offset: 3px;
+}
+.mg-rail-logo:active {
+  transform: scale(0.96);
+  background-color: color-mix(in srgb, rgb(var(--nm-accent)) 14%, rgb(var(--nm-panel)));
+}
+.mg-rail-logo[data-active="true"] {
+  background-color: color-mix(in srgb, rgb(var(--nm-accent)) 11%, rgb(var(--nm-panel)));
+  border-color: rgb(var(--nm-accent) / 0.92);
+  box-shadow: 0 0 0 1px rgb(var(--nm-accent) / 0.18),
+    0 0 13px rgb(var(--nm-accent) / 0.24);
+}
+.mg-rail-logo[data-active="true"]:hover,
+.mg-rail-logo[data-active="true"]:focus-visible {
+  border-color: rgb(var(--nm-accent));
+  box-shadow: 0 0 0 2px rgb(var(--nm-accent) / 0.18),
+    0 0 15px rgb(var(--nm-accent) / 0.28);
+}
+.mg-rail-logo::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  translate: -4px -50%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgb(var(--nm-raise));
+  box-shadow: 0 0 0 1px var(--nm-edge-strong);
+  color: rgb(var(--nm-text));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease;
+  z-index: 300;
+}
+.mg-rail-logo:hover::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+/* The Home logo is the Home control itself; do not show a redundant tooltip there. */
+.mg-rail-logo[data-active="true"]::after {
+  display: none;
+}
+
+/* =========================================================
+   Toolbar / side-panel tooltips (theme-matched, CSS only)
+========================================================= */
+.mg-tip {
+  position: relative;
+  isolation: auto;
+}
+/* Lift the hovered trigger above sibling rails so its tooltip is never painted underneath them. */
+.mg-tip:hover,
+.mg-tip:focus-visible {
+  z-index: 2147483001;
+}
+.mg-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 2147483000;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(var(--nm-raise));
+  box-shadow: 0 0 0 1px var(--nm-edge-strong), 0 8px 24px rgb(0 0 0 / 0.35);
+  color: rgb(var(--nm-text));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: pre;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.12s ease,
+    translate 0.12s ease;
+}
+/* Default tooltip direction: left (for toolbars on the right edge). */
+.mg-tip::after {
+  right: calc(100% + 10px);
+  top: 50%;
+  translate: 4px -50%;
+}
+.mg-tip:hover::after,
+.mg-tip:focus-visible::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* Header file-action tooltips open to the right, beside the icon. */
+.mg-tip-right::after {
+  left: calc(100% + 9px);
+  right: auto;
+  top: 50%;
+  translate: -4px -50%;
+}
+.mg-tip-right:hover::after,
+.mg-tip-right:focus-visible::after {
+  translate: 0 -50%;
+}
+/* New Page / Open PDF have no tooltip while their text labels are visible. */
+.mg-tip-label-visible::after {
+  display: none;
+}
+
+/* open downward (horizontal top toolbar) */
+.mg-tip-down::after {
+  right: auto;
+  left: 50%;
+  top: calc(100% + 8px);
+  translate: -50% -4px;
+}
+.mg-tip-down:hover::after,
+.mg-tip-down:focus-visible::after {
+  translate: -50% 0;
+}
+/* open upward (bottom floating toolbar) */
+.mg-tip-up::after {
+  right: auto;
+  left: 50%;
+  top: auto;
+  bottom: calc(100% + 8px);
+  translate: -50% 4px;
+}
+.mg-tip-up:hover::after,
+.mg-tip-up:focus-visible::after {
+  translate: -50% 0;
+}
+
+/* Thin / hidden scrollbars for side rail & horizontal toolbars */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--nm-line) / 0.5) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgb(var(--nm-line) / 0.5);
+  border-radius: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Side density: tighten panel gaps when the rail is compact */
+[data-side-density="compact"] .group\/panel,
+[data-side-density="minimal"] .group\/panel {
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+[data-side-density="minimal"] .group\/panel button {
+  padding: 0.4rem;
+}
+
+
+/* Snow Pearl elevation tuning: keep panels crisp, not dark/heavy. */
+html[data-mode="light"] .mg-card:hover {
+  box-shadow: inset 0 0 0 1px rgb(var(--nm-accent) / 0.28), 0 12px 28px -16px rgba(32, 45, 64, 0.14);
+}
+html[data-mode="light"] .mg-hover:hover {
+  box-shadow: 0 12px 28px -16px rgba(32, 45, 64, 0.13);
+}
+html[data-mode="light"] .mg-tip::after,
+html[data-mode="light"] .mg-rail-logo::after,
+html[data-mode="light"] .mg-rail-btn::after {
+  box-shadow: 0 0 0 1px var(--nm-edge-strong), 0 8px 24px rgba(32, 45, 64, 0.13);
+}
+html[data-mode="light"] input[type="range"]::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(var(--nm-accent) / 0.35), 0 1px 3px rgba(32, 45, 64, 0.16);
+}
+
+
+/*
+ * Light plate behind near-black brand marks (OpenAI, Anthropic, xAI, Groq, …).
+ * Always white / near-white in BOTH themes so monochrome logos stay readable.
+ * Do not theme this to surface colors — black marks would vanish on dark UI.
+ */
+.mg-brand-plate {
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(46, 58, 76, 0.1), 0 1px 2px rgba(34, 48, 67, 0.06);
+}
+html[data-mode="dark"] .mg-brand-plate {
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+html[data-mode="light"] .mg-brand-plate {
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(46, 58, 76, 0.1), 0 1px 2px rgba(34, 48, 67, 0.06);
+}
+
+/* ---- AI experience: chat + assistant ---- */
+.mg-ai { --mg-lift: 0 1px 2px rgb(0 0 0 / .08), 0 8px 24px -12px rgb(0 0 0 / .25); }
+.mg-ai :is(button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--mg-accent); outline-offset: 2px; }
+/* Search fields already show focus via the parent border — kill the inner double outline. */
+.mg-ai input.mg-ai-inline-search:focus,
+.mg-ai input.mg-ai-inline-search:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.mg-ai button { transition: background-color .16s var(--mg-ease), border-color .16s var(--mg-ease), color .16s var(--mg-ease), transform .1s; }
+.mg-ai button:not(:disabled):active { transform: scale(.98); }
+.mg-ai button:disabled { cursor: not-allowed; }
+/* conversation list: an ink margin marks where you are */
+.mg-row-on::before { content: ""; position: absolute; inset-block: 10px; inset-inline-start: 0; width: 3px; border-radius: 3px; background: var(--mg-accent); }
+.mg-more:focus-visible { opacity: 1; }
+/* thread */
+.mg-msg[data-role="assistant"] + .mg-msg[data-role="user"] { padding-top: 12px; }
+.mg-bubble { background: color-mix(in srgb, var(--mg-accent) 9%, var(--mg-surface)); border-color: color-mix(in srgb, var(--mg-accent) 22%, transparent); box-shadow: none; }
+.mg-answer { max-width: 72ch; line-height: 1.75; overflow-wrap: anywhere; }
+.mg-answer :is(h1,h2,h3) { margin-top: 1.4em; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
+.mg-answer pre { border: 1px solid var(--mg-border); border-radius: 12px; overflow-x: auto; }
+.mg-answer table { display: block; max-width: 100%; overflow-x: auto; }
+.mg-answer :is(th,td) { padding: 7px 12px; border-bottom: 1px solid var(--mg-border); text-align: start; }
+/* composer */
+.mg-composer { border-radius: 22px; box-shadow: var(--mg-lift); transition: border-color .2s, box-shadow .2s; }
+.mg-composer:focus-within { box-shadow: var(--mg-lift), 0 0 0 3px color-mix(in srgb, var(--mg-accent) 18%, transparent); }
+.mg-composer textarea { field-sizing: content; min-height: 44px; max-height: min(220px, 32vh); font-size: 14px; }
+.mg-composer textarea:focus-visible { outline: none; }
+.mg-starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; width: min(100%, 560px); margin-block: 16px 4px; }
+.mg-starters button { text-align: start; padding: 12px 14px; font-size: 12px; border: 1px solid var(--mg-border); border-radius: 12px; background: var(--mg-surface); }
+.mg-starters button:hover { border-color: var(--mg-accent); }
+/* assistant panel */
+.mg-panel { container-type: inline-size; }
+.mg-panel :is(input:not([type="checkbox"],[type="radio"],[type="range"]), textarea) { border-radius: 10px; }
+.mg-panel pre { overflow-x: auto; }
+/* touch and small screens */
+@media (hover: none) { .mg-ai .mg-more, .mg-ai .mg-actions { opacity: 1; } }
+@media (pointer: coarse) { .mg-chat button { min-height: 40px; min-width: 40px; } .mg-ai :is(input,textarea,select) { font-size: 16px; } }
+@media (max-width: 640px) { .mg-chat .mg-msg { gap: 8px; } .mg-chat .mg-msg > div:not([class*="min-w-0"]) { display: none; } .mg-chat .mg-composer { border-radius: 18px; padding-bottom: max(8px, env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .mg-ai * { transition: none !important; animation-duration: .01ms !important; } }
+/* ---- MARGYN generation mark ---- */
+.mg-status, .mg-reveal-bar { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: var(--mg-muted); }
+.mg-reveal-bar { display: flex; margin-top: 8px; }
+.mg-reveal-bar button { text-decoration: underline; }
+.mg-mark { fill: none; stroke: rgb(var(--nm-accent-text)); stroke-width: 1.6; flex: none; }
+.mg-mark * { transform-origin: 16px 16px; }
+.mg-mark .mg-core { fill: rgb(var(--nm-accent-text)); stroke: none; }
+.mg-mark .mg-orbit-b { opacity: .45; transform: rotate(45deg); }
+.mg-mark[data-state="idle"] { opacity: .55; }
+.mg-mark:is([data-state="preparing"],[data-state="receiving"]) .mg-orbit { animation: mg-turn 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+.mg-mark:is([data-state="preparing"],[data-state="receiving"]) .mg-orbit-b { animation-direction: reverse; }
+.mg-mark:is([data-state="preparing"],[data-state="receiving"]) .mg-core { animation: mg-beat 1.4s ease-in-out infinite; }
+.mg-mark[data-state="receiving"] * { animation-duration: 1.2s !important; }
+.mg-mark[data-state="error"] { stroke: #e11d48; }
+.mg-mark[data-state="error"] .mg-core { fill: #e11d48; }
+.mg-finish { display: block; height: 18px; animation: mg-out .9s ease .3s forwards; }
+@keyframes mg-turn { from { transform: rotate(45deg); } to { transform: rotate(225deg); } }
+@keyframes mg-beat { 50% { transform: scale(.6); opacity: .55; } }
+@keyframes mg-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .mg-mark * { animation: none !important; } }
+[data-new] { animation: mg-arrive .25s ease both; }
+@keyframes mg-arrive { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { [data-new] { animation: none; } }
+
+
+/* =========================================================
+   EMPTY WORKSPACE — logo orbital hero
+   ========================================================= */
+@keyframes mg-empty-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes mg-empty-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes mg-empty-breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 1px rgb(var(--nm-accent) / 0.18), 0 12px 40px -12px rgb(var(--nm-accent) / 0.35); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 1px rgb(var(--nm-accent) / 0.32), 0 18px 48px -10px rgb(var(--nm-accent) / 0.48); }
+}
+@keyframes mg-empty-orbit-dot {
+  0% { opacity: 0.35; }
+  50% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+@keyframes mg-empty-logo-shimmer {
+  0%, 100% { filter: drop-shadow(0 0 6px rgb(var(--nm-accent) / 0.25)); }
+  50% { filter: drop-shadow(0 0 14px rgb(var(--nm-accent) / 0.55)); }
+}
+
+.mg-empty-logo-wrap {
+  isolation: isolate;
+}
+.mg-empty-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1px solid transparent;
+}
+.mg-empty-ring-outer {
+  width: 220px;
+  height: 220px;
+  border-color: rgb(var(--nm-accent) / 0.14);
+  border-top-color: rgb(var(--nm-accent) / 0.55);
+  border-right-color: rgb(var(--nm-accent) / 0.18);
+  animation: mg-empty-spin 14s linear infinite;
+}
+.mg-empty-ring-mid {
+  width: 178px;
+  height: 178px;
+  border-color: rgb(var(--nm-accent) / 0.1);
+  border-bottom-color: rgb(var(--nm-accent) / 0.45);
+  border-left-color: rgb(var(--nm-accent) / 0.2);
+  animation: mg-empty-spin-rev 10s linear infinite;
+}
+.mg-empty-ring-inner {
+  width: 150px;
+  height: 150px;
+  border-color: rgb(var(--nm-accent) / 0.08);
+  border-top-color: rgb(var(--nm-accent) / 0.35);
+  animation: mg-empty-spin 7s linear infinite;
+}
+.mg-empty-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgb(var(--nm-accent));
+  box-shadow: 0 0 10px 2px rgb(var(--nm-accent) / 0.65);
+  pointer-events: none;
+  animation: mg-empty-orbit-dot 2.4s ease-in-out infinite;
+}
+.mg-empty-spark-1 {
+  top: 6px;
+  left: 50%;
+  margin-left: -3px;
+  animation-delay: 0s;
+}
+.mg-empty-spark-2 {
+  bottom: 18px;
+  right: 22px;
+  animation-delay: 0.8s;
+}
+.mg-empty-spark-3 {
+  top: 42px;
+  left: 14px;
+  width: 4px;
+  height: 4px;
+  animation-delay: 1.5s;
+}
+.mg-empty-logo-tile {
+  animation: mg-empty-breathe 4.5s ease-in-out infinite;
+}
+.mg-empty-logo-img {
+  animation: mg-empty-logo-shimmer 3.6s ease-in-out infinite;
+}
+
+/*
+ * MARGYN wordmark — a single continuous diagonal specular ribbon.
+ * The previous gradient used translucent accent shoulders on both sides of
+ * the white peak. Against dark surfaces those shoulders read as two dark
+ * rails with a bright gap between them. Every stop is now fully opaque and
+ * luminance moves in one direction: base -> one pale ribbon -> one white peak
+ * -> base. No secondary tint, shadow stripe, or stacked highlight is used.
+ * The sweep is slightly faster (1.50s) while remaining constant-speed.
+ */
+@keyframes mg-wordmark-shine-ltr {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+
+.mg-wordmark-shimmer {
+  display: inline-block;
+  background-image: linear-gradient(
+    112deg,
+    rgb(var(--mg-wordmark-base)) 0%,
+    rgb(var(--mg-wordmark-base)) 46%,
+    rgb(248 250 255) 49%,
+    rgb(255 255 255) 52%,
+    rgb(248 250 255) 55%,
+    rgb(var(--mg-wordmark-base)) 58%,
+    rgb(var(--mg-wordmark-base)) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: mg-wordmark-shine-ltr 1.50s linear infinite;
+  will-change: background-position;
+  filter: drop-shadow(0 0 3px rgb(var(--nm-accent) / 0.12));
+}
+
+html[data-mode="light"] .mg-empty-ring-outer {
+  border-color: rgb(var(--nm-accent) / 0.18);
+  border-top-color: rgb(var(--nm-accent) / 0.62);
+}
+html[data-mode="light"] .mg-empty-logo-tile {
+  box-shadow: 0 10px 32px -12px rgb(var(--nm-accent) / 0.28), 0 0 0 1px rgb(var(--nm-accent) / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-empty-ring-outer,
+  .mg-empty-ring-mid,
+  .mg-empty-ring-inner,
+  .mg-empty-spark,
+  .mg-empty-logo-tile,
+  .mg-empty-logo-img,
+  .mg-wordmark-shimmer {
+    animation: none !important;
+  }
+  .mg-wordmark-shimmer {
+    /* A still diagonal metallic glint remains visible when motion is reduced. */
+    animation: none !important;
+    background-image: linear-gradient(
+      112deg,
+      rgb(var(--mg-wordmark-base)) 0%,
+      rgb(var(--mg-wordmark-base)) 46%,
+      rgb(248 250 255) 49%,
+      rgb(255 255 255) 52%,
+      rgb(248 250 255) 55%,
+      rgb(var(--mg-wordmark-base)) 58%,
+      rgb(var(--mg-wordmark-base)) 100%
+    );
+    background-size: 100% 100%;
+    background-position: 50% 50%;
+    will-change: auto;
+  }
+}
+
+/* =========================================================
+   MARGYN — premium, low-overhead splash screen
+   ========================================================= */
+.mg-splash {
+  isolation: isolate;
+}
+.mg-splash-backdrop {
+  background:
+    radial-gradient(ellipse 42% 34% at 50% 36%, rgb(var(--nm-accent) / 0.095), transparent 72%),
+    radial-gradient(ellipse 58% 48% at 50% 100%, rgb(var(--nm-hot) / 0.045), transparent 76%),
+    linear-gradient(180deg, rgb(var(--nm-deep)) 0%, rgb(var(--nm-panel) / 0.32) 52%, rgb(var(--nm-deep)) 100%);
+}
+.mg-splash-vignette {
+  background: radial-gradient(ellipse 78% 76% at 50% 48%, transparent 38%, rgb(var(--nm-deep) / 0.26) 100%);
+}
+.mg-splash-content {
+  max-width: 380px;
+  padding-inline: 22px;
+}
+.mg-splash-emblem {
+  isolation: isolate;
+}
+.mg-splash-orbit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.mg-splash-orbit-outer {
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgb(var(--nm-accent) / 0.14);
+  border-top-color: rgb(var(--nm-accent) / 0.62);
+  border-right-color: rgb(var(--nm-accent) / 0.28);
+  animation: mg-splash-orbit-turn 16s linear infinite;
+  will-change: transform;
+}
+.mg-splash-orbit-inner {
+  width: 91px;
+  height: 91px;
+  border: 1px solid rgb(var(--nm-text) / 0.07);
+  border-bottom-color: rgb(var(--nm-accent) / 0.35);
+}
+.mg-splash-orbit-dot {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: rgb(var(--nm-accent));
+  box-shadow: 0 0 0 4px rgb(var(--nm-accent) / 0.1), 0 0 12px rgb(var(--nm-accent) / 0.5);
+  transform-origin: 2.5px 51px;
+  animation: mg-splash-orbit-turn 16s linear infinite;
+  will-change: transform;
+}
+@keyframes mg-splash-orbit-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.mg-splash-logo-tile {
+  background: linear-gradient(145deg, rgb(var(--nm-panel)) 0%, rgb(var(--nm-deep)) 100%);
+  border-color: var(--nm-edge-strong);
+  box-shadow:
+    0 12px 32px -18px rgb(var(--nm-accent) / 0.42),
+    0 0 0 5px rgb(var(--nm-panel) / 0.46),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.mg-splash-progress {
+  background: linear-gradient(145deg, rgb(var(--nm-panel) / 0.88), rgb(var(--nm-deep) / 0.58));
+  border-color: var(--nm-edge);
+  box-shadow: 0 12px 34px -26px rgb(var(--nm-accent) / 0.36), inset 0 1px 0 rgb(255 255 255 / 0.035);
+}
+.mg-splash-status-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: rgb(var(--nm-accent));
+  box-shadow: 0 0 0 3px rgb(var(--nm-accent) / 0.11);
+}
+.mg-splash-status-dot:not(.is-ready)::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgb(var(--nm-accent) / 0.42);
+  border-radius: inherit;
+  content: "";
+  animation: mg-splash-status-pulse 1.8s ease-out infinite;
+}
+.mg-splash-status-dot.is-ready {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.12);
+}
+@keyframes mg-splash-status-pulse {
+  0% { opacity: 0.7; transform: scale(0.72); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+.mg-splash-progress-track {
+  background: rgb(var(--nm-text) / 0.09);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+}
+.mg-splash-progress-fill {
+  background: linear-gradient(90deg, rgb(var(--nm-accent) / 0.78), rgb(var(--nm-hot)), rgb(var(--nm-accent)));
+  box-shadow: 0 0 10px rgb(var(--nm-accent) / 0.28);
+  transition: width 180ms linear;
+}
+.mg-splash-progress-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -34%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.52), transparent);
+  transform: translate3d(0, 0, 0);
+  animation: mg-splash-progress-sweep 2.1s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes mg-splash-progress-sweep {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(490%, 0, 0); }
+}
+.mg-splash-stages span {
+  display: block;
+  width: 15px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(var(--nm-text) / 0.12);
+  transition: background-color 240ms ease, box-shadow 240ms ease;
+}
+.mg-splash-stages span.is-active {
+  background: rgb(var(--nm-accent) / 0.86);
+  box-shadow: 0 0 8px rgb(var(--nm-accent) / 0.28);
+}
+html[data-mode="light"] .mg-splash-logo-tile {
+  background: linear-gradient(145deg, rgb(255 255 255), rgb(var(--nm-panel)));
+  box-shadow: 0 12px 32px -18px rgb(var(--nm-accent) / 0.25), 0 0 0 5px rgb(var(--nm-panel) / 0.72), inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+html[data-mode="light"] .mg-splash-progress {
+  background: rgb(255 255 255 / 0.76);
+  box-shadow: 0 12px 34px -26px rgb(var(--nm-accent) / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.92);
+}
+@media (max-height: 620px) {
+  .mg-splash-emblem { transform: scale(0.86); margin-bottom: 5px; }
+  .mg-splash-progress { margin-top: 18px; }
+  .mg-splash-stages { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-splash-orbit-outer,
+  .mg-splash-orbit-dot,
+  .mg-splash-status-dot::after,
+  .mg-splash-progress-sheen {
+    animation: none !important;
+  }
+  .mg-splash-progress-sheen { display: none; }
+  .mg-splash-progress-fill,
+  .mg-splash-stages span { transition: none; }
+}
+
+/* Code blocks: inverted contrast vs app theme
+   - light theme → black background / light text
+   - dark theme  → white background / dark text
+*/
+.mg-code-block {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #f7f7f8;
+  color: #141416;
+}
+.mg-code-block .mg-code-text {
+  color: #141416;
+}
+.mg-code-block .mg-code-lang {
+  color: rgba(20, 20, 22, 0.5);
+}
+.mg-code-block .mg-code-copy:not(.border-emerald-500\/40) {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(20, 20, 22, 0.55);
+}
+.mg-code-block .mg-code-copy:not(.border-emerald-500\/40):hover {
+  border-color: rgba(0, 0, 0, 0.22);
+  color: #141416;
+}
+
+html[data-mode="dark"] .mg-code-block {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #f7f7f8;
+  color: #141416;
+}
+html[data-mode="dark"] .mg-code-block .mg-code-text {
+  color: #141416;
+}
+html[data-mode="dark"] .mg-code-block .mg-code-lang {
+  color: rgba(20, 20, 22, 0.5);
+}
+html[data-mode="dark"] .mg-code-block .mg-code-copy:not(.border-emerald-500\/40) {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(20, 20, 22, 0.55);
+}
+html[data-mode="dark"] .mg-code-block .mg-code-copy:not(.border-emerald-500\/40):hover {
+  border-color: rgba(0, 0, 0, 0.22);
+  color: #141416;
+}
+
+html[data-mode="light"] .mg-code-block {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #0b0b0c;
+  color: #e8e8ea;
+}
+html[data-mode="light"] .mg-code-block .mg-code-text {
+  color: #e8e8ea;
+}
+html[data-mode="light"] .mg-code-block .mg-code-lang {
+  color: rgba(232, 232, 234, 0.55);
+}
+html[data-mode="light"] .mg-code-block .mg-code-copy:not(.border-emerald-500\/40) {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(232, 232, 234, 0.7);
+}
+html[data-mode="light"] .mg-code-block .mg-code-copy:not(.border-emerald-500\/40):hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f5f5f6;
+}
+
+
+/* Semantic callouts — readable on both Snow Pearl and dark modes */
+.mg-callout {
+  border: 1px solid var(--mg-border);
+  color: var(--mg-text);
+  background: var(--mg-surface-2);
+}
+.mg-callout-warn {
+  border-color: color-mix(in srgb, #d97706 45%, var(--mg-border));
+  background: color-mix(in srgb, #d97706 14%, var(--mg-surface));
+  color: var(--mg-text);
+}
+.mg-callout-ok {
+  border-color: color-mix(in srgb, #059669 45%, var(--mg-border));
+  background: color-mix(in srgb, #059669 12%, var(--mg-surface));
+  color: var(--mg-text);
+}
+html[data-mode="light"] .mg-callout-warn {
+  border-color: #d97706;
+  background: #fff7ed;
+  color: #7c2d12;
+}
+html[data-mode="light"] .mg-callout-ok {
+  border-color: #059669;
+  background: #ecfdf5;
+  color: #065f46;
+}
+html[data-mode="dark"] .mg-callout-warn {
+  border-color: color-mix(in srgb, #fbbf24 40%, transparent);
+  background: color-mix(in srgb, #f59e0b 16%, var(--mg-surface));
+  color: #fde68a;
+}
+html[data-mode="dark"] .mg-callout-ok {
+  border-color: color-mix(in srgb, #34d399 40%, transparent);
+  background: color-mix(in srgb, #10b981 14%, var(--mg-surface));
+  color: #a7f3d0;
+}
+
+
+/* =========================================================
+   MARGYN — Accessible colour contract (WCAG AA focused)
+   - Solid accent fills always use a contrast-checked foreground.
+   - Accent text uses a mode-specific foreground calibrated to >= 5:1
+     against the base panel (margin above WCAG AA).
+   - Soft accent surfaces use neutral body ink, never white by guesswork.
+========================================================= */
+
+/* Readable accent labels/icons on quiet surfaces in BOTH appearance modes. */
+html :is(
+  .text-nm-accent,
+  .text-nm-hot,
+  .text-nm-ember,
+  [class*="text-[var(--mg-accent)]"]
+) {
+  color: rgb(var(--nm-accent-text)) !important;
+}
+
+/* The fill token and its foreground token are a single accessible pair. */
+html :is(
+  [class~="bg-nm-accent"],
+  [class~="bg-[var(--mg-accent)]"]
+) {
+  color: rgb(var(--nm-accent-ink)) !important;
+}
+html :is(
+  [class~="bg-nm-accent"],
+  [class~="bg-[var(--mg-accent)]"]
+) :is(.text-white, [class~="text-white"]) {
+  color: inherit !important;
+}
+
+/* Solid semantic actions are deliberately darker than decorative status tints,
+   so their white labels remain legible in both Snow Pearl and Dark modes. */
+html .bg-emerald-500,
+html .bg-emerald-600 {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+}
+html .hover\:bg-emerald-600:hover {
+  background-color: #065f46 !important;
+}
+html .bg-rose-500 {
+  background-color: #be123c !important;
+  color: #ffffff !important;
+}
+html .hover\:bg-rose-600:hover {
+  background-color: #9f1239 !important;
+}
+
+/* Helper text should never become a low-contrast whisper in Snow Pearl. */
+html[data-mode="light"] :is(.text-sky-300, .text-sky-400) { color: #075985; }
+html[data-mode="light"] :is(.text-violet-300, .text-violet-400) { color: #6d28d9; }
+html[data-mode="light"] :is(.text-fuchsia-300, .text-fuchsia-400) { color: #a21caf; }
+
+/* Filled controls keep their accessible ink even when a child also declares
+   the legacy `text-white` utility. */
+html[data-mode="light"] :is(
+  .bg-nm-accent,
+  [class~="bg-[var(--mg-accent)]"]
+).text-white { color: rgb(var(--nm-accent-ink)) !important; }
+html[data-mode="light"] :is(
+  .bg-nm-accent,
+  [class~="bg-[var(--mg-accent)]"]
+) .text-white { color: inherit !important; }
+html[data-mode="light"] :is(.bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-red-600).text-white,
+html[data-mode="light"] :is(.bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-red-600) .text-white {
+  color: #ffffff !important;
+}
+
+/* AI surfaces and example callouts read from these same central tokens. */
+.mg-callout-example {
+  background: var(--nm-accent-soft);
+  border-color: var(--nm-accent-border);
+  color: rgb(var(--nm-text));
+}
+
+/* Global modal plane. The portal is mounted directly under <body>, or inside
+   the active fullscreen element, so AppShell stacking contexts cannot cover it. */
+.mg-modal-portal-root {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+.mg-modal-portal-root > * {
+  pointer-events: auto;
+}
+
+/* ---- External AI page loading ---- */
+.mg-ext-load { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px; background: var(--mg-bg); }
+.mg-ext-route { display: flex; align-items: center; }
+.mg-ext-tile { display: flex; height: 64px; width: 64px; flex: none; align-items: center; justify-content: center; border-radius: 18px; border: 1px solid var(--mg-border); background: var(--mg-surface); }
+.mg-ext-line { display: flex; width: 96px; justify-content: space-evenly; }
+.mg-ext-line i { height: 6px; width: 6px; border-radius: 50%; background: var(--mg-accent); opacity: .25; animation: mg-ext-pass 1.2s ease-in-out infinite; }
+.mg-ext-line i:nth-child(2) { animation-delay: .2s; }
+.mg-ext-line i:nth-child(3) { animation-delay: .4s; }
+@keyframes mg-ext-pass { 40% { opacity: 1; transform: scale(1.4); } }
+.mg-ext-btn { border-radius: 8px; border: 1px solid var(--mg-border); background: var(--mg-surface); padding: 7px 12px; font-size: 11px; font-weight: 600; color: var(--mg-text); }
+.mg-ext-btn:hover { border-color: var(--mg-accent); }
+.mg-ext-btn:focus-visible { outline: 2px solid var(--mg-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .mg-ext-line i { animation: none; opacity: .7; } }
+
+/* External AI fullscreen must outrank AppRail (z-index 1100). Raise the complete
+   workspace stacking context only while the live AI panel is expanded; the
+   native WebContentsView then uses the same viewport rect as its mounted host. */
+.mg-workspace-column:has(.mg-ai-fullscreen) { z-index: 1200; }
